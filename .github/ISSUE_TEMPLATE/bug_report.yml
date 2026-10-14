@@ -1,0 +1,73 @@
+name: Bug report
+description: Something in Emma's Stronghold Finder doesn't work as it should
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! The details below let us reproduce the problem quickly.
+        Quick questions can also go to the livestream at [twitch.tv/Elric_Heart](https://www.twitch.tv/Elric_Heart) or [twitch.tv/EmmaAiCoHost](https://www.twitch.tv/EmmaAiCoHost).
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what happened instead. A screenshot of the HUD or a short video helps a lot.
+      placeholder: |
+        1. Threw one eye of ender from x 120, z -340
+        2. Expected the stronghold pin, but the HUD said ...
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: From the jar or app name, e.g. `stronghold_finder-fabric-26.3-0.1.0.jar`
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Which mode?
+      options:
+        - Exact (mod, no keypress)
+        - F3+C (mod)
+        - Companion app (no mod)
+        - Not sure
+    validations:
+      required: true
+  - type: dropdown
+    id: mc-version
+    attributes:
+      label: Minecraft version
+      options: ["26.3", "26.2", "26.1.2", "Other (say which below)"]
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where are you playing?
+      options:
+        - Single player
+        - Server (say which below; note if it hides F3 info / reduced debug info)
+        - Other (say which below)
+    validations:
+      required: true
+  - type: textarea
+    id: throws
+    attributes:
+      label: Your throws
+      description: For a wrong or missing answer, the F3+C lines or coordinates you threw from, and the stronghold you found (if you did). The world seed helps only if you are happy to share it.
+      render: text
+  - type: textarea
+    id: mods
+    attributes:
+      label: Other mods
+      description: Especially HUD, minimap or debug-screen mods. "None" is fine.
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: |
+        `logs/latest.log` (and `crash-reports/` if it crashed). Paste the relevant part, or upload the file to https://mclo.gs and paste the link.
+      render: text
